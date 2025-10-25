@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Book — {{ event.title }}{% endblock %}
+{% block content %}
+<div class="book-wrap">
+<h2>Book: {{ event.title }}</h2>
+<div class="event-info">
+<div><strong>Date:</strong> {{ event.date }}</div>
+<div><strong>Venue:</strong> {{ event.venue }}</div>
+<div><strong>Price:</strong> ₹{{ '%.2f'|format(event.price) }}</div>
+<div><strong>Seats left:</strong> {{ event.seats }}</div>
+</div>
+<form method="POST" id="booking-form">
+<label for="name">Full name</label>
+<input id="name" name="name" required />
+
+
+<label for="email">Email</label>
+<input id="email" name="email" type="email" required />
+
+
+<label for="seats">Seats</label>
+<input id="seats" name="seats" type="number" min="1" max="{{ event.seats }}" value="1" required />
+
+
+<div class="form-row">
+<button class="btn primary" type="submit">Confirm booking</button>
+<a class="btn" href="{{ url_for('events_list') }}">Back</a>
+</div>
+</form>
+</div>
+{% endblock %}

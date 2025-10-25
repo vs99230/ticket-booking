@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Booking Confirmed{% endblock %}
+{% block content %}
+<div class="confirm">
+<h2>Booking Confirmed</h2>
+<p>Thank you, <strong>{{ booking.name }}</strong> — your booking ID is <strong>#{{ booking.id }}</strong>.</p>
+<ul>
+<li>Event: {{ booking.event.title }}</li>
+<li>Seats: {{ booking.seats_booked }}</li>
+<li>Amount paid: ₹{{ '%.2f'|format(booking.seats_booked * booking.event.price) }}</li>
+<li>Booked at: {{ booking.booked_at }}</li>
+</ul>
+<a class="btn" href="{{ url_for('index') }}">Back to home</a>
+</div>
+{% endblock %}

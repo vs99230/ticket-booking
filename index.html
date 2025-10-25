@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Home — BookIt{% endblock %}
+{% block content %}
+<section class="hero">
+<h2>Find & book events near you</h2>
+<p>Simple, fast ticket booking with a clean UI.</p>
+<a class="btn primary" href="{{ url_for('events_list') }}">Browse events</a>
+</section>
+<section class="cards">
+{% for e in events %}
+<article class="card">
+<h3>{{ e.title }}</h3>
+<p class="meta">{{ e.date }} • {{ e.venue }}</p>
+<p class="price">₹{{ '%.2f'|format(e.price) }}</p>
+<p class="seats">Seats left: {{ e.seats }}</p>
+<a class="btn" href="{{ url_for('book', event_id=e.id) }}">Book</a>
+</article>
+{% endfor %}
+</section>
+{% endblock %}

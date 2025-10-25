@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Events — BookIt{% endblock %}
+{% block content %}
+<h2>Upcoming Events</h2>
+<div class="events-grid">
+{% for e in events %}
+<div class="event-row">
+<div>
+<strong>{{ e.title }}</strong>
+<div class="meta">{{ e.date }} • {{ e.venue }}</div>
+</div>
+<div class="right">
+<div class="price">₹{{ '%.2f'|format(e.price) }}</div>
+<a class="btn" href="{{ url_for('book', event_id=e.id) }}">Book</a>
+</div>
+</div>
+{% endfor %}
+</div>
+{% endblock %}
